@@ -4,16 +4,24 @@ import "./App.css";
 function App() {
   const [inputValue, setInputValue] = useState("");
   const [tasks, setTasks] = useState([]);
-
+  
   const addTask = () => {
     if (!inputValue.trim()) return;
     setTasks([...tasks, inputValue]);
     setInputValue("");
   };
-
+  
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      addTask();
+    }
+  };
+  
   const deleteTask = (index) => {
     setTasks(tasks.filter((_, i) => i !== index));
   };
+  
+  const pendingTasksCount = tasks.length;
 
   return (
     <>
@@ -29,6 +37,7 @@ function App() {
             placeholder="Add new task..."
             value={inputValue}
             onChange={(e) => setInputValue(e.target.value)}
+            onKeyDown={handleKeyDown}
           />
           <button onClick={addTask}>Add</button>
         </div>
@@ -46,6 +55,8 @@ function App() {
             </li>
           ))}
         </ul>
+        
+        <p className="task-count">You have {pendingTasksCount} pending tasks.</p>
       </div>
     </>
   );

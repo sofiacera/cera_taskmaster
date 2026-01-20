@@ -145,6 +145,14 @@ li {
   transform: scale(1.2);
 }
 
+/* Task Count */
+.task-count {
+  text-align: center;
+  color: #a0aec0;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+}
+
 /* Mobile */
 @media (max-width: 600px) {
   .app-container {
